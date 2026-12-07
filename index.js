@@ -16,39 +16,30 @@ app.get("/", (req, res) => {
 })
 
 app.post("/api/products", (req, res) => {
-    const { name, price, description, color, quantity, currency, size, type, discount } = req.body || {}
+    const { name, price, description, color, quantity, currency, size, type, discount } = req.body
     let id;
     if (products.length > 0) {
         id = products[products.length - 1].id + 1;
     } else {
         id = 1;
     }
-    if (!name || !price) {
+    if (!name || !price || !description || !color || !quantity || !currency || !size || type == null || ( isNaN(discount) || discount < 0)) {
         res.status(400).json({
             message: `Provide valid information`
         })
     } else {
-        const newProducts = {
-            id,
-            name: name.trim(),
-            price,
-            description: description.trim(),
-            color: color.trim(),
-            quantity,
-            currency: currency.trim(),
-            size: size.trim(),
-            type: type.trim(),
-            discount
-        }
+        const newProducts = { name, price, description, color, currency, size, type, discount, id }
         products.push(newProducts);
         res.status(201);
-        res.json(newProducts)
+        res.send(newProducts)
     }
 })
 
 app.get("/api/products", (req, res) => {
     res.send(products)
 })
+
+
 
 
 
